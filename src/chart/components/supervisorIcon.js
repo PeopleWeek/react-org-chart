@@ -1,3 +1,4 @@
+const d3 = require('d3')
 const onParentClick = require('../onParentClick')
 // {
 //   <svg width="33" height="47" viewBox="0 0 33 47" xmlns="http://www.w3.org/2000/svg">
