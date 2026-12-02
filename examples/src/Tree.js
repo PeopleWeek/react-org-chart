@@ -1,5 +1,114 @@
 import avatarPersonnel from './assets/avatar-personnel.svg'
 
+export const departmentTree = {
+  id: 'operations',
+  department: {
+    name: 'Operations',
+    code: 'OPS',
+    showPeopleIcon: true,
+    childCount: 4,
+  },
+  hasParent: true,
+  children: [
+    {
+      id: 'facilities',
+      department: {
+        name: 'Facilities',
+        code: 'FAC',
+        showPeopleIcon: true,
+        childCount: 3,
+      },
+      hasChild: true,
+    },
+    {
+      id: 'procurement',
+      department: {
+        name: 'Procurement',
+        code: 'PROC',
+        showPeopleIcon: false,
+      },
+    },
+    {
+      id: 'employee-communications',
+      department: {
+        name: 'Communications',
+        code: 'COMMS',
+        showPeopleIcon: true,
+      },
+    },
+    {
+      id: 'records-management',
+      department: {
+        name: 'Records Management',
+        code: null,
+      },
+    },
+  ],
+}
+
+export const departmentChildren = [
+  {
+    id: 'maintenance',
+    department: {
+      name: 'Maintenance',
+      code: 'MAINT',
+      showPeopleIcon: true,
+    },
+  },
+  {
+    id: 'space-planning',
+    department: {
+      name: 'Space Planning',
+      code: 'SP',
+      childCount: 3,
+    },
+    hasChild: true,
+  },
+  {
+    id: 'site-support',
+    department: {
+      name: 'Site Support',
+      code: 'SS',
+    },
+  },
+]
+
+export const departmentGrandchildren = [
+  {
+    id: 'employee-engagement-services',
+    department: {
+      name: 'Internal Communications and Employee Engagement Services',
+      code: 'INTERNAL-COMMS EMPLOYEE-ENGAGEMENT SERVICES',
+      showPeopleIcon: true,
+    },
+  },
+  {
+    id: 'workplace-transformation',
+    department: {
+      name: 'Space Planning and Workplace Experience Management',
+      code: 'SPACE-PLANNING WORKPLACE-EXPERIENCE MGMT',
+    },
+  },
+  {
+    id: 'occupancy-analytics',
+    department: {
+      name: 'Facilities Information and Workplace Occupancy Analytics',
+      code: 'FIWOA',
+    },
+  },
+]
+
+export const departmentParent = {
+  id: 'head-office',
+  department: {
+    name: 'Head Office',
+    code: 'HO',
+    showPeopleIcon: true,
+    childCount: 1,
+  },
+  hasParent: false,
+}
+
 export const tree = {
   id: 100,
   person: {
@@ -7,7 +116,7 @@ export const tree = {
     avatar: avatarPersonnel,
     name: 'Henry monger',
     title: 'Manager',
-    reports: 3,
+    reports: 5,
   },
   hasChild: true,
   hasParent: true,
@@ -21,12 +130,12 @@ export const tree1 = [
       id: 36,
       avatar: avatarPersonnel,
       name: 'Tomasz polaski',
-      title: 'IT Specialist',
-      reports: 4,
+      title: 'IT Support Lead',
+      department: 'Technology',
+      reports: 5,
     },
     hasChild: true,
     hasParent: true,
-    // children: [],
   },
   {
     id: 32,
@@ -35,11 +144,10 @@ export const tree1 = [
       avatar: avatarPersonnel,
       name: 'Emanuel walker',
       title: 'IT Specialist',
-      reporst: "",
+      department: null,
     },
-    hasChild: true,
+    hasChild: false,
     hasParent: true,
-    children: [],
   },
   {
     id: 25,
@@ -47,12 +155,36 @@ export const tree1 = [
       id: 25,
       avatar: avatarPersonnel,
       name: 'Kerry peter',
-      title: 'IT Specialist',
-      reports: 3,
+      title: 'Operations Lead',
+      department: 'Service Operations',
+      reports: 5,
     },
     hasChild: true,
     hasParent: true,
-    // children: [],
+  },
+  {
+    id: 31,
+    person: {
+      id: 31,
+      avatar: avatarPersonnel,
+      name: 'Jamie Patel',
+      title: 'IT Specialist',
+      department: 'Technology',
+      reports: 0,
+    },
+    hasChild: false,
+    hasParent: true,
+  },
+  {
+    id: 33,
+    person: {
+      id: 33,
+      avatar: avatarPersonnel,
+      name: 'Avery Chen',
+      department: null,
+    },
+    hasChild: false,
+    hasParent: true,
   },
 ]
 
@@ -63,13 +195,12 @@ export const tree2 = [
       id: 56,
       avatar: avatarPersonnel,
       name: 'Sam John',
-      title: 'HR',
-      reports: 2,
+      title: 'Service Desk Lead',
+      reports: 6,
       link: 'https://github.com/PeopleWeek/react-org-chart',
     },
     hasChild: true,
     hasParent: true,
-    // children: [],
   },
   {
     id: 66,
@@ -78,12 +209,10 @@ export const tree2 = [
       avatar: avatarPersonnel,
       name: 'John doe',
       title: 'Developer',
-      reporst: "",
       link: 'https://github.com/PeopleWeek/react-org-chart',
     },
-    hasChild: true,
+    hasChild: false,
     hasParent: true,
-    children: [],
   },
   {
     id: 76,
@@ -92,12 +221,11 @@ export const tree2 = [
       avatar: avatarPersonnel,
       name: 'Emilia rogers',
       title: 'Developer',
-      reporst: "",
+      department: '',
       link: 'https://github.com/PeopleWeek/react-org-chart',
     },
-    hasChild: true,
+    hasChild: false,
     hasParent: true,
-    children: [],
   },
   {
     id: 60,
@@ -105,12 +233,23 @@ export const tree2 = [
       id: 60,
       avatar: avatarPersonnel,
       name: 'Ellen cott',
-      title: 'IT Officer',
-      reporst: "",
+      department: '',
     },
     hasChild: false,
     hasParent: true,
-    children: [],
+  },
+  {
+    id: 67,
+    person: {
+      id: 67,
+      avatar: avatarPersonnel,
+      name: 'Riley Gomez',
+      title: 'Identity Analyst',
+      department: 'Technology',
+      reports: 0,
+    },
+    hasChild: false,
+    hasParent: true,
   },
 ]
 
@@ -122,11 +261,9 @@ export const tree3 = [
       avatar: avatarPersonnel,
       name: 'Kenneth dom',
       title: 'IT Officer',
-      reporst: "",
     },
     hasChild: false,
     hasParent: true,
-    children: [],
   },
   {
     id: 45,
@@ -135,11 +272,58 @@ export const tree3 = [
       avatar: avatarPersonnel,
       name: 'Kin baker',
       title: 'IT Officer',
-      reporst: "",
+      department: null,
     },
     hasChild: false,
     hasParent: true,
-    children: [],
+  },
+  {
+    id: 46,
+    person: {
+      id: 46,
+      avatar: avatarPersonnel,
+      name: 'Christopher Alexander Bennett',
+      title: 'Employee Lifecycle Systems and People Analytics Integration Specialist',
+      department: 'People Technology and Business Operations',
+    },
+    hasChild: false,
+    hasParent: true,
+  },
+  {
+    id: 47,
+    person: {
+      id: 47,
+      avatar: avatarPersonnel,
+      name: 'Alexandria Catherine Montgomery',
+      title: 'Senior Information Technology Support Specialist for Enterprise Collaboration Platforms',
+      department: 'Enterprise Infrastructure and Workplace Services',
+    },
+    hasChild: false,
+    hasParent: true,
+  },
+  {
+    id: 48,
+    person: {
+      id: 48,
+      avatar: avatarPersonnel,
+      name: 'Isabella Fernanda Rodriguez',
+      title: 'Principal Specialist for Enterprise Access and Identity Lifecycle Management',
+      department: 'Technology Operations and Identity Management Services',
+    },
+    hasChild: false,
+    hasParent: true,
+  },
+  {
+    id: 49,
+    person: {
+      id: 49,
+      avatar: avatarPersonnel,
+      name: 'Morgan Leigh Rivera',
+      title: 'Regional Service Operations and Customer Escalation Coordination Specialist',
+      department: 'Customer Success and Field Operations',
+    },
+    hasChild: false,
+    hasParent: true,
   },
 ]
 
@@ -151,11 +335,9 @@ export const tree4 = [
       avatar: avatarPersonnel,
       name: 'Hendy kinger',
       title: 'Manager',
-      reporst: "",
     },
-    hasChild: true,
+    hasChild: false,
     hasParent: true,
-    children: [],
   },
   {
     id: 455,
@@ -164,11 +346,9 @@ export const tree4 = [
       avatar: avatarPersonnel,
       name: 'Kate baker',
       title: 'IT Officer',
-      reporst: "",
     },
     hasChild: false,
     hasParent: true,
-    children: [],
   },
   {
     id: 444,
@@ -177,13 +357,10 @@ export const tree4 = [
       avatar: avatarPersonnel,
       name: 'John medis',
       title: 'IT Officer',
-      reporst: "",
     },
     hasChild: false,
     hasParent: true,
-    children: [],
   },
-
   {
     id: 456,
     person: {
@@ -191,10 +368,20 @@ export const tree4 = [
       avatar: avatarPersonnel,
       name: 'Brett lee',
       title: 'IT Officer',
-      reporst: "",
     },
     hasChild: false,
     hasParent: true,
-    children: [],
+  },
+  {
+    id: 457,
+    person: {
+      id: 457,
+      avatar: avatarPersonnel,
+      name: 'Morgan Rivera',
+      title: 'Service Coordinator',
+      department: 'Field Operations',
+    },
+    hasChild: false,
+    hasParent: true,
   },
 ]

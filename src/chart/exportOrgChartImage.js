@@ -1,10 +1,16 @@
-const d3 = require('d3')
-
 module.exports = exportOrgChartImage
 
 function exportOrgChartImage({ loadConfig }) {
   const config = loadConfig()
-  const { id, downlowdedOrgChart, nodeLeftX, nodeRightX, nodeY } = config
+  const {
+    id,
+    svgroot,
+    downlowdedOrgChart,
+    nodeLeftX,
+    nodeRightX,
+    nodeY,
+    renderedNodeHeight,
+  } = config
   var w = nodeLeftX + nodeRightX
   var h = nodeY
   var ratio = w > 9000 ? 1 : 2
@@ -29,8 +35,11 @@ function exportOrgChartImage({ loadConfig }) {
   step.id = 'newsvg'
   step.setAttribute('width', w)
   step.setAttribute('height', h)
-  step.setAttribute('viewBox', `${-nodeLeftX} 0 ${w} ${h + 200}`)
-  step.innerHTML = document.getElementById('svg').innerHTML
+  step.setAttribute(
+    'viewBox',
+    `${-nodeLeftX} 0 ${w} ${h + Math.max(200, renderedNodeHeight)}`
+  )
+  step.innerHTML = svgroot.node().innerHTML
 
   document.getElementById(`${id}-svg-container`).querySelector('svg')
     ? document
@@ -49,7 +58,7 @@ function exportOrgChartImage({ loadConfig }) {
 
   // generating image with base 64
   var imgSrc = 'data:image/svg+xml;base64,' + btoa(html)
-  let canvas = document.getElementById('canvas1')
+  let canvas = canvas1
   let context = canvas.getContext('2d')
   let image = new Image()
   image.src = imgSrc
@@ -64,6 +73,6 @@ function exportOrgChartImage({ loadConfig }) {
       a.href = url
       a.click()
     })
-    downlowdedOrgChart(true)
+    if (downlowdedOrgChart) downlowdedOrgChart(true)
   }
 }

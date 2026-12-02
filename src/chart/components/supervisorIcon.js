@@ -19,9 +19,13 @@ module.exports = function supervisorIcon({
   const container = svg
     .append('g')
     .attr('id', 'supervisorIcon')
-    .on('click', d => {
+    .on('click', function() {
       if (d3.event.defaultPrevented) return
-      onParentClick(config, treeData)
+      onParentClick(
+        config,
+        treeData,
+        d3.select(this).select('.org-chart-supervisor-icon-visual')
+      )
     })
     .attr('stroke', 'none')
     .attr('fill', 'none')
@@ -32,6 +36,7 @@ module.exports = function supervisorIcon({
   const icon = container
     .append('g')
     .attr('id', 'icon')
+    .attr('class', 'org-chart-supervisor-icon-visual')
     .attr('fill', 'none')
     .attr('fill-rule', 'evenodd')
     .attr('transform', `translate(63.5, -46)`)
@@ -54,6 +59,7 @@ module.exports = function supervisorIcon({
   icon
     .append('circle')
     .attr('id', 'icon')
+    .attr('class', 'org-chart-supervisor-icon-dots')
     .attr('stroke', '#979797')
     .attr('fill', '#9C9C9C')
     .attr('cx', 9)
@@ -63,6 +69,7 @@ module.exports = function supervisorIcon({
   icon
     .append('circle')
     .attr('id', 'icon')
+    .attr('class', 'org-chart-supervisor-icon-dots')
     .attr('stroke', '#979797')
     .attr('fill', '#9C9C9C')
     .attr('cx', 15.5)
@@ -72,6 +79,7 @@ module.exports = function supervisorIcon({
   icon
     .append('circle')
     .attr('id', 'icon')
+    .attr('class', 'org-chart-supervisor-icon-dots')
     .attr('stroke', '#979797')
     .attr('fill', '#9C9C9C')
     .attr('cx', 22)

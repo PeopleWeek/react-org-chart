@@ -1,13 +1,18 @@
+const d3 = require('d3')
+const loadingSpinner = require('./components/loadingSpinner')
+
 module.exports = onParentClick
 
-function onParentClick(configOnClick, children) {
-  event.preventDefault()
+function onParentClick(configOnClick, children, supervisorIcon) {
+  d3.event.preventDefault()
 
   const { loadConfig } = configOnClick
   const config = loadConfig()
   const { loadParent } = config
 
-  // If this person have `hasParent` is true,
+  if (children._loadingParent) return
+
+  // If this node has `hasParent` set to true,
   // attempt to load using the `loadParent` config function
   if (children.hasParent) {
     if (!loadParent) {
@@ -16,36 +21,71 @@ function onParentClick(configOnClick, children) {
     }
 
     const result = loadParent(children)
-    const handler = handleResult(config, children)
+    const handler = handleResult(loadConfig, children)
 
     // Check if the result is a promise and render the children
-    if (result.then) {
-      return result.then(handler)
+    if (result && typeof result.then === 'function') {
+      children._loadingParent = true
+      supervisorIcon
+        .selectAll('.org-chart-supervisor-icon-dots')
+        .style('visibility', 'hidden')
+      loadingSpinner(supervisorIcon, {
+        className: 'org-chart-parent-loading',
+        x: 15.5,
+        y: 16,
+        color: config.reportsColor,
+        label: config.isDepartmentChart ? 'Loading parent department' : 'Loading superior',
+      })
+
+      const clearLoading = () => {
+        delete children._loadingParent
+        supervisorIcon.select('.org-chart-parent-loading').remove()
+        supervisorIcon
+          .selectAll('.org-chart-supervisor-icon-dots')
+          .style('visibility', null)
+      }
+
+      return Promise.resolve(result).then(
+        datum => {
+          try {
+            return handler(datum)
+          } finally {
+            clearLoading()
+          }
+        },
+        error => {
+          clearLoading()
+          throw error
+        }
+      )
     } else {
       return handler(result)
     }
   }
 }
 
-function handleResult(config, d) {
-  const { render } = config
-
+function handleResult(loadConfig, d) {
   return datum => {
-    const children = datum.children.map(item => {
-      if (item.id === d.id) {
-        return { ...item, ...d }
-      } else {
-        return item
-      }
-    })
-
-    const result = { ...datum, children }
+    const config = loadConfig()
+    const { render, isDepartmentChart } = config
+    const children = datum.children || []
+    const result = isDepartmentChart
+      ? {
+          ...datum,
+          children: [{ ...children.find(child => child.id === d.id), ...d }],
+        }
+      : {
+          ...datum,
+          children: children.map(child =>
+            child.id === d.id ? { ...child, ...d } : child
+          ),
+        }
 
     // Pass in the newly rendered datum as the sourceNode
     // which tells the child nodes where to animate in from
     render({
       ...config,
-      treeData: { ...result, children, _children: null },
+      treeData: { ...result, _children: null },
       sourceNode: result,
     })
   }
