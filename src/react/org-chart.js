@@ -1,7 +1,10 @@
 const { createElement, PureComponent } = require('react')
 const { init } = require('../chart')
+const { includeFields } = require('../chart/config')
 
 class OrgChart extends PureComponent {
+  static init = init
+
   render() {
     const { id } = this.props
 
@@ -16,6 +19,7 @@ class OrgChart extends PureComponent {
     zoomInId: 'zoom-in',
     zoomOutId: 'zoom-out',
     zoomExtentId: 'zoom-extent',
+    includeFields,
   }
 
   componentDidMount() {
@@ -29,7 +33,7 @@ class OrgChart extends PureComponent {
       ...options
     } = this.props
 
-    init({
+    this.constructor.init({
       id: `#${id}`,
       downloadImageId: `#${downloadImageId}`,
       zoomInId: zoomInId,
@@ -37,7 +41,18 @@ class OrgChart extends PureComponent {
       zoomExtentId: zoomExtentId,
       data: tree,
       ...options,
+      onConfigChange: config => {
+        this.config = config
+        if (this.props.onConfigChange) this.props.onConfigChange(config)
+      },
     })
+  }
+
+  componentDidUpdate(prevProps) {
+    const { includeFields } = this.props
+    if (this.config && prevProps.includeFields !== includeFields) {
+      this.config.render({ ...this.config, includeFields })
+    }
   }
 }
 

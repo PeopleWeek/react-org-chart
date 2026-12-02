@@ -26,6 +26,12 @@ const borderColor = '#c9c9c9'
 const nameColor = '#222d38'
 const titleColor = '#617080'
 const reportsColor = '#92A0AD'
+const includeFields = {
+  title: true,
+  department: true,
+  entity: false,
+  workLocation: false,
+}
 
 const config = {
   margin,
@@ -44,6 +50,7 @@ const config = {
   nameColor,
   titleColor,
   reportsColor,
+  includeFields,
   shouldResize,
 }
 

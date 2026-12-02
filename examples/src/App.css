@@ -9,21 +9,73 @@ body {
     'Segoe UI Symbol';
   -webkit-font-smoothing: antialiased;
 }
-#root,
-#react-org-chart {
-  margin: 0;
-  cursor: move;
-  height: 100%;
-  width: 100%;
+#root {
+  min-height: 100%;
   background-color: #f7f9fa;
 }
-.org-chart-person-name {
+
+.chart-examples {
+  padding: 16px;
+}
+
+.example-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.chart-example {
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid #e1e5e8;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #e1e5e8;
+}
+
+.chart-header h2 {
+  margin: 0 auto 0 0;
+  color: #222d38;
+  font-size: 16px;
+}
+
+.department-action-feedback {
+  color: #617080;
+}
+
+#react-org-chart,
+#react-department-org-chart {
+  cursor: move;
+  background-color: #f7f9fa;
+}
+
+#react-org-chart {
+  height: 760px;
+}
+
+#react-department-org-chart {
+  height: 600px;
+}
+
+.org-chart-node-name {
   font-weight: 500;
 }
-.org-chart-person-link:hover g {
+.org-chart-node-link:hover g {
   fill: #409cf9 !important;
 }
-.org-chart-node:hover .org-chart-person-reports {
+.org-chart-department-people:hover .org-chart-department-people-icon,
+.org-chart-department-people:focus .org-chart-department-people-icon {
+  stroke: #409cf9;
+}
+.org-chart-node:hover .org-chart-node-count {
   fill: #409cf9 !important;
 }
 .org-chart-person-dept.engineering {
@@ -45,23 +97,35 @@ body {
   fill: #26c6da !important;
 }
 
-.zoom-buttons {
-  position: absolute;
-  top: 0;
-  left: 0;
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
-.download-buttons {
-  position: absolute;
-  top: 0;
-  right: 0;
+.detail-field-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #e1e5e8;
+  border-radius: 4px;
+}
+
+.detail-field-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #222d38;
+  font-size: 13px;
+  cursor: pointer;
 }
 
 .zoom-button {
   width: 40px;
   height: 40px;
-  display: block !important;
-  margin: 8px;
+  padding: 0 !important;
 }
 
 .btn {

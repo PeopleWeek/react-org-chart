@@ -1,57 +1,52 @@
 const d3 = require('d3')
 
 // One way of achieving text-wrapping capability in SVG
-module.exports = function wrapText(text, width) {
-  if (text.length === 0) {
-    return ''
-  }
-
-  let editedClass = ''
-
-  text[0].forEach(textNode => {
-    const text = d3.select(textNode)
+module.exports = function wrapText(selection, width, baseline, lineStep) {
+  selection.each(function() {
+    const text = d3.select(this)
     const x = text.attr('x')
-    const y = text.attr('y')
-    const dy = parseFloat(text.attr('dy'))
-    const lineHeight = 1.1
-    const words = text
-      .text()
-      .split(/\s+/)
-      .reverse()
+    const words = text.text().trim().split(/\s+/).filter(Boolean)
+    text.text(null)
 
     let lineNumber = 0
-    let word
-    let line = []
-    let tspan = text
-      .text(null)
+    const appendLine = () => text
       .append('tspan')
       .style('text-anchor', 'middle')
       .attr('x', x)
-      .attr('y', y)
-      .attr('dy', dy + 'em')
+      .attr('y', baseline + lineNumber++ * lineStep)
 
-    while ((word = words.pop())) {
-      line.push(word)
-      tspan.text(line.join(' '))
+    let tspan = appendLine()
+    let line = ''
+    const fits = value => tspan.text(value).node().getComputedTextLength() <= width
 
-      if (tspan.node().getComputedTextLength() > width) {
-        line.pop()
-        tspan.text(line.join(' '))
-        line = [word]
-        tspan = text
-          .append('tspan')
-          .style('text-anchor', 'middle')
-          .attr('x', x)
-          .attr('y', y)
-          .attr('dy', ++lineNumber * lineHeight + dy + 'em')
-          .text(word)
+    words.forEach(word => {
+      const candidate = line ? line + ' ' + word : word
+      if (fits(candidate)) {
+        line = candidate
+        return
       }
-    }
 
-    if (!editedClass) {
-      editedClass = text.attr('class').replace(' unedited', '')
-    }
+      if (line) {
+        tspan.text(line)
+        tspan = appendLine()
+        line = ''
+      }
+      if (fits(word)) {
+        line = word
+        return
+      }
 
-    text.attr('class', editedClass)
+      for (const character of Array.from(word)) {
+        if (line && !fits(line + character)) {
+          tspan.text(line)
+          tspan = appendLine()
+          line = ''
+        }
+        line += character
+      }
+      tspan.text(line)
+    })
+
+    text.classed('unedited', false)
   })
 }

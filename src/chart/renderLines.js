@@ -8,7 +8,7 @@ function renderLines(config = {}) {
     links,
     margin,
     nodeWidth,
-    nodeHeight,
+    renderedNodeHeight: nodeHeight,
     borderColor,
     sourceNode,
     treeData,

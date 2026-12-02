@@ -1,6 +1,5 @@
 const OrgChart = require('./react/org-chart')
-const { init } = require('./chart')
 
-OrgChart.init = init
+OrgChart.DepartmentOrgChart = require('./react/department-org-chart')
 
 module.exports = OrgChart

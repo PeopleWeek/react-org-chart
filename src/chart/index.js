@@ -3,14 +3,16 @@ const { collapse, wrapText, helpers } = require('../utils')
 const defineBoxShadow = require('../defs/defineBoxShadow')
 const defineAvatarClip = require('../defs/defineAvatarClip')
 const render = require('./render')
-const defaultConfig = require('./config')
+const renderDepartment = require('./renderDepartment')
+const personConfig = require('./config')
+const departmentConfig = require('./configDepartment')
 
 module.exports = {
   init,
 }
 
 function init(options) {
-  // Merge options with the default config
+  const defaultConfig = options.isDepartmentChart ? departmentConfig : personConfig
   const config = {
     ...defaultConfig,
     ...options,
@@ -34,8 +36,10 @@ function init(options) {
     zoomInId,
     zoomOutId,
     zoomExtentId,
-    loadConfig,
+    isDepartmentChart,
   } = config
+  const renderChart = isDepartmentChart ? renderDepartment : render
+  const children = treeData.children || []
 
   // Calculate how many pixel nodes to be spaced based on the
   // type of line that needs to be rendered
@@ -64,15 +68,17 @@ function init(options) {
     .tree()
     .nodeSize([nodeWidth + nodeSpacing, nodeHeight + nodeSpacing])
 
-  // Calculate width of a node with expanded children
-  const childrenWidth = parseInt((treeData.children.length * nodeWidth) / 2)
+  const centeredX = (width, scale = 1) =>
+    (width - (isDepartmentChart ? nodeWidth * scale : margin.left)) / 2
+  const initialX = parseInt(centeredX(elemWidth))
+  const initialY = 48
 
   // <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" xml:space="preserve" viewBox="0 0 193 260" enable-background=" new 0 0 193 260" height="260" width="193"
   // Add svg root for d3
   const svgroot = d3
     .select(id)
     .append('svg')
-    .attr('id', 'svg')
+    .attr('id', isDepartmentChart ? `${elem.id}-svg` : 'svg')
     .attr('xmlns', 'http://www.w3.org/2000/svg')
     .attr('xmlns:xlink', 'http://www.w3.org/1999/xlink')
     .attr('x', '0px')
@@ -86,29 +92,20 @@ function init(options) {
   // Add our base svg group to transform when a user zooms/pans
   const svg = svgroot
     .append('g')
-    .attr(
-      'transform',
-      'translate(' +
-        parseInt(
-          childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2
-        ) +
-        ',' +
-        48 +
-        ')'
-    )
+    .attr('transform', `translate(${initialX},${initialY})`)
 
   // Define box shadow and avatar border radius
   defineBoxShadow(svgroot, 'boxShadow')
-  defineAvatarClip(svgroot, 'avatarClip', {
-    borderRadius: 40,
-  })
+  if (!isDepartmentChart) {
+    defineAvatarClip(svgroot, 'avatarClip', { borderRadius: 40 })
+  }
 
   // Center the viewport on initial load
   treeData.x0 = 0
   treeData.y0 = elemHeight / 2
 
   // Collapse all of the children on initial load
-  treeData.children.forEach(collapse)
+  children.forEach(collapse)
 
   // Connect core variables to config so that they can be
   // used in internal rendering functions
@@ -116,7 +113,12 @@ function init(options) {
   config.svgroot = svgroot
   config.elemWidth = elemWidth
   config.elemHeight = elemHeight
-  config.render = render
+  let latestConfig = config
+  config.loadConfig = options.loadConfig || (() => latestConfig)
+  config.render = nextConfig => {
+    latestConfig = nextConfig
+    renderChart(nextConfig)
+  }
 
   // Defined zoom behavior
   var zoom = d3.behavior
@@ -129,12 +131,7 @@ function init(options) {
   svgroot.call(zoom)
 
   // Define the point of origin for zoom transformations
-  zoom.translate([
-    parseInt(
-      childrenWidth + (elemWidth - childrenWidth * 2) / 2 - margin.left / 2
-    ),
-    20,
-  ])
+  zoom.translate([initialX, isDepartmentChart ? initialY : 20])
 
   // Zoom update
   function zoomed() {
@@ -165,17 +162,18 @@ function init(options) {
   function zoomClick() {
     // Zoom extent to fit svg on the screen
     if (this.id === zoomExtentId) {
-      const latestConfig = loadConfig()
+      const latestConfig = config.loadConfig()
       const {
         nodeLeftX,
         nodeRightX,
         nodeY,
+        renderedNodeHeight,
         elemHeight,
         elemWidth,
       } = latestConfig
 
       const svgWidth = nodeLeftX + nodeRightX
-      const svgHeight = nodeY + nodeHeight * 2 + 48
+      const svgHeight = nodeY + renderedNodeHeight * 2 + 48
 
       let scaleX = elemWidth / svgWidth - 0.03
       let scaleY = elemHeight / svgHeight - 0.06
@@ -190,11 +188,11 @@ function init(options) {
           interpolateZoom([translateX, 48], scale)
           //If height is more than width
         } else if (scaleX > scaleY) {
-          translateX = elemWidth / 2 - margin.left / 2
+          translateX = centeredX(elemWidth, scale)
           interpolateZoom([translateX, 48], scale)
         }
       } else {
-        translateX = elemWidth / 2 - margin.left / 2
+        translateX = centeredX(elemWidth)
         interpolateZoom([translateX, 48], scale)
       }
 
@@ -249,7 +247,7 @@ function init(options) {
   }
 
   // Start initial render
-  render(config)
+  config.render(config)
 
   // Update DOM root height
   d3.select(id).style('height', elemHeight + margin.top + margin.bottom)
@@ -265,7 +263,6 @@ function init(options) {
   svgContainer.setAttribute('style', 'display:none;')
 
   //appending svg and canvas containers to root
-  const orgChart = document.getElementById('root')
-  orgChart.append(canvasContainer)
-  orgChart.append(svgContainer)
+  elem.appendChild(canvasContainer)
+  elem.appendChild(svgContainer)
 }
