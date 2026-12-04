@@ -180,6 +180,7 @@ function renderDepartment(config) {
     nodePaddingX,
     nodePaddingY,
     nodeBorderRadius,
+    avatarWidth,
     backgroundColor,
     borderColor,
     nameColor,
@@ -213,6 +214,25 @@ function renderDepartment(config) {
     .attr('stroke', borderColor)
     .attr('rx', nodeBorderRadius)
     .attr('ry', nodeBorderRadius)
+
+  // Department avatars use the same kind of SVG image source as person
+  // avatars: an image URL, imported SVG asset URL, or data URL.
+  nodeEnter
+    .append('image')
+    .attr('class', 'org-chart-department-avatar')
+    .attr('width', avatarWidth)
+    .attr('height', avatarWidth)
+    .attr('x', nodeWidth / 2 - avatarWidth / 2)
+    .attr('y', 8)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .attr('display', d => d.department.avatar ? null : 'none')
+    .attr('href', d => d.department.avatar)
+    .attr('xlink:href', d => d.department.avatar)
+
+  node.selectAll('.org-chart-department-avatar')
+    .attr('display', d => d.department.avatar ? null : 'none')
+    .attr('href', d => d.department.avatar)
+    .attr('xlink:href', d => d.department.avatar)
 
   const iconY = 8
   const iconSize = 24
@@ -300,6 +320,8 @@ function renderDepartment(config) {
     const contentKey = JSON.stringify([
       name,
       codeValue,
+      Boolean(d.department.avatar),
+      avatarWidth,
       nodeWidth,
       nodePaddingX,
       nodePaddingY,
@@ -316,7 +338,11 @@ function renderDepartment(config) {
       textStyleSignature(codeText),
     ])
     if (!layout || layout.key !== layoutKey) {
-      const namePosition = positionText(nameText, name, nameY, 0.3, -Infinity)
+      const avatarGap = Math.max(8, nodePaddingY * 0.75)
+      const departmentNameY = d.department.avatar
+        ? 8 + avatarWidth + avatarGap
+        : nameY
+      const namePosition = positionText(nameText, name, departmentNameY, 0.3, -Infinity)
       let lastText = namePosition
       if (codeValue) {
         lastText = positionText(
