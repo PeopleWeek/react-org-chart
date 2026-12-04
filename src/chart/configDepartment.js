@@ -8,6 +8,7 @@ const nodeSpacing = 12
 const nodePaddingX = 16
 const nodePaddingY = 16
 const nodeBorderRadius = 4
+const avatarWidth = 70
 const margin = {
   top: 20,
   right: 20,
@@ -34,6 +35,7 @@ const configDepartment = {
   nodePaddingX,
   nodePaddingY,
   nodeBorderRadius,
+  avatarWidth,
   lineType,
   lineDepthY,
   backgroundColor,
