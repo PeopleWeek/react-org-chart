@@ -104,8 +104,10 @@ function init(options) {
   treeData.x0 = 0
   treeData.y0 = elemHeight / 2
 
-  // Collapse all of the children on initial load
-  children.forEach(collapse)
+  // Collapse all of the children on initial load unless disabled by the caller
+  if (config.collapseOnInit !== false) {
+    children.forEach(collapse)
+  }
 
   // Connect core variables to config so that they can be
   // used in internal rendering functions

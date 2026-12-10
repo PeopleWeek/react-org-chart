@@ -1,5 +1,6 @@
 const animationDuration = 350
 const shouldResize = true
+const collapseOnInit = false
 
 // Nodes
 const nodeWidth = 160
@@ -44,6 +45,7 @@ const configDepartment = {
   titleColor,
   reportsColor,
   shouldResize,
+  collapseOnInit,
 }
 
 module.exports = configDepartment
