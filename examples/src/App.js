@@ -32,6 +32,20 @@ const addExampleDetails = node => ({
   },
 })
 
+const createExpandedDepartmentTree = node => {
+  const children = node.id === 'facilities'
+    ? departmentChildren
+    : node.id === 'space-planning'
+      ? departmentGrandchildren
+      : node.children
+
+  return {
+    ...node,
+    department: { ...node.department },
+    ...(children ? { children: children.map(createExpandedDepartmentTree) } : {}),
+  }
+}
+
 const ChartControls = ({ zoomInId, zoomOutId, downloadImageId }) => (
   <div className="chart-controls">
     <button
@@ -73,6 +87,7 @@ export default class App extends React.Component {
         workLocation: false,
       },
     }
+    this.departmentTree = createExpandedDepartmentTree(departmentTree)
   }
 
   getChild = id => {
@@ -230,7 +245,7 @@ export default class App extends React.Component {
                 />
               </header>
               <DepartmentOrgChart
-                tree={departmentTree}
+                tree={this.departmentTree}
                 onDepartmentPeopleClick={this.handleDepartmentPeopleClick}
                 loadChildren={node =>
                   new Promise(resolve => {

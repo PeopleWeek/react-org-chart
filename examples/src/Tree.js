@@ -7,7 +7,6 @@ export const departmentTree = {
   id: 'operations',
   department: {
     name: 'Operations',
-    code: 'OPS',
     avatar: avatarOrg,
     showPeopleIcon: true,
     childCount: 4,
@@ -18,7 +17,6 @@ export const departmentTree = {
       id: 'facilities',
       department: {
         name: 'Facilities',
-        code: 'FAC',
         avatar: avatarFunction,
         showPeopleIcon: true,
         childCount: 3,
@@ -29,7 +27,6 @@ export const departmentTree = {
       id: 'procurement',
       department: {
         name: 'Procurement',
-        code: 'PROC',
         avatar: avatarFunction,
         showPeopleIcon: false,
       },
@@ -38,7 +35,6 @@ export const departmentTree = {
       id: 'employee-communications',
       department: {
         name: 'Communications',
-        code: 'COMMS',
         avatar: avatarFunction,
         showPeopleIcon: true,
       },
@@ -47,7 +43,6 @@ export const departmentTree = {
       id: 'records-management',
       department: {
         name: 'Records Management',
-        code: null,
         avatar: avatarFunction,
       },
     },
@@ -59,7 +54,6 @@ export const departmentChildren = [
     id: 'maintenance',
     department: {
       name: 'Maintenance',
-      code: 'MAINT',
       avatar: avatarDepartment,
       showPeopleIcon: true,
     },
@@ -68,7 +62,6 @@ export const departmentChildren = [
     id: 'space-planning',
     department: {
       name: 'Space Planning',
-      code: 'SP',
       avatar: avatarDepartment,
       childCount: 3,
     },
@@ -78,7 +71,6 @@ export const departmentChildren = [
     id: 'site-support',
     department: {
       name: 'Site Support',
-      code: 'SS',
       avatar: avatarDepartment,
     },
   },
@@ -89,7 +81,6 @@ export const departmentGrandchildren = [
     id: 'employee-engagement-services',
     department: {
       name: 'Internal Communications and Employee Engagement Services',
-      code: 'INTERNAL-COMMS EMPLOYEE-ENGAGEMENT SERVICES',
       avatar: avatarDepartment,
       showPeopleIcon: true,
     },
@@ -98,7 +89,6 @@ export const departmentGrandchildren = [
     id: 'workplace-transformation',
     department: {
       name: 'Space Planning and Workplace Experience Management',
-      code: 'SPACE-PLANNING WORKPLACE-EXPERIENCE MGMT',
       avatar: avatarDepartment,
     },
   },
@@ -106,7 +96,6 @@ export const departmentGrandchildren = [
     id: 'occupancy-analytics',
     department: {
       name: 'Facilities Information and Workplace Occupancy Analytics',
-      code: 'FIWOA',
       avatar: avatarDepartment,
     },
   },
@@ -116,7 +105,6 @@ export const departmentParent = {
   id: 'head-office',
   department: {
     name: 'Head Office',
-    code: 'HO',
     avatar: avatarOrg,
     showPeopleIcon: true,
     childCount: 1,
